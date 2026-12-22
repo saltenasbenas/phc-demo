@@ -308,19 +308,19 @@ function initTilt() {
 }
 
   // ---- sticky-cta.js ----
-// Phone-only bar with Get a quote and Call. Shows after the hero, hides when the footer CTA is on screen.
+// Phone-only bar with Get a quote and Call. Shows after the hero, hides once the footer is reached.
 
 function initStickyCta() {
   const bar = document.querySelector('[data-sticky-cta]');
   const hero = document.querySelector('.hero');
-  const footer = document.querySelector('.site-footer__cta');
+  const footer = document.querySelector('.site-footer');
   if (!bar || !hero || !('IntersectionObserver' in window)) return;
   let pastHero = false;
   let footerOn = false;
   const sync = () => bar.classList.toggle('is-visible', pastHero && !footerOn);
 
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }, { threshold: 0 }).observe(hero);
-  if (footer) new IntersectionObserver(([e]) => { footerOn = e.isIntersecting; sync(); }, { threshold: 0 }).observe(footer);
+  if (footer) new IntersectionObserver(([e]) => { footerOn = e.isIntersecting || e.boundingClientRect.top < 0; sync(); }, { threshold: 0 }).observe(footer);
 }
 
 
