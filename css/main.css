@@ -388,6 +388,23 @@ address {
   color: #3B70B5;
 }
 
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  color: #FFD23F;
+}
+.icon-badge svg {
+  width: 22px;
+  height: 22px;
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -1143,6 +1160,14 @@ address {
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
+.statement__facts .icon-badge {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.4);
+}
 .statement__facts dd {
   margin-top: 6px;
   font-size: 15px;
@@ -1695,6 +1720,67 @@ address {
   }
 }
 
+.review-sites {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 32px;
+  padding: 20px 0;
+  border-block: 1px solid #D9E2EE;
+}
+.review-sites__label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #4A5568;
+}
+.review-sites__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 24px;
+  width: 100%;
+}
+@media (min-width: 576px) {
+  .review-sites__list {
+    display: flex;
+    flex-wrap: wrap;
+    width: auto;
+    gap: 8px 28px;
+  }
+}
+.review-sites__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #173A6A;
+  text-decoration: none;
+  transition: color 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.review-sites__item svg {
+  width: 22px;
+  height: 22px;
+  color: #3B70B5;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .review-sites a.review-sites__item:hover {
+    color: #3B70B5;
+  }
+  .review-sites a.review-sites__item:hover svg {
+    transform: scale(1.12);
+  }
+}
+
+.reviews .review-sites + .btn-row {
+  margin-top: 28px;
+}
+
 .team {
   position: relative;
   overflow: hidden;
@@ -1812,6 +1898,18 @@ address {
     gap: 32px;
   }
 }
+@media (max-width: 767.98px) {
+  .promises__item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 16px;
+    align-items: start;
+  }
+  .promises__item .icon-badge {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+}
 .promises__item h3 {
   margin-bottom: 8px;
   font-family: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
@@ -1819,6 +1917,11 @@ address {
   font-size: 22px;
   line-height: 1.2;
   letter-spacing: -0.01em;
+}
+@media (max-width: 767.98px) {
+  .promises__item h3 {
+    margin-top: 10px;
+  }
 }
 .promises__item p {
   font-size: 16px;
