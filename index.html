@@ -102,9 +102,40 @@
     </div>
     <nav aria-label="Mobile">
       <ul class="mobile-menu__list">
-        <li><a href="/residential/">Services</a></li>
+        <li class="mobile-menu__group">
+          <button class="mobile-menu__toggle" type="button" aria-expanded="false" aria-controls="mm-services" data-mm-toggle>Services<svg class="mobile-menu__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <div class="mobile-menu__sub" id="mm-services">
+            <ul class="mobile-menu__sublist">
+            <li><a href="/residential/">All services</a></li>
+            <li><a href="/residential/recurring-house-cleaning/">Recurring house cleaning</a></li>
+            <li><a href="/residential/deep-cleaning/">Deep cleaning</a></li>
+            <li><a href="/residential/one-time-cleaning/">One-time cleaning</a></li>
+            <li><a href="/residential/move-out-cleaning/">Move out cleaning</a></li>
+            <li><a href="/residential/move-in-cleaning/">Move in cleaning</a></li>
+            <li><a href="/residential/green-cleaning/">Green cleaning</a></li>
+            <li><a href="/residential/post-construction-cleaning/">Post-construction cleaning</a></li>
+            <li><a href="/residential/real-estate-showcase-cleaning/">Real estate showcase cleaning</a></li>
+            <li><a href="/residential/apartment-turnover-cleaning/">Apartment turnover cleaning</a></li>
+            </ul>
+          </div>
+        </li>
         <li><a href="/commercial/">Commercial</a></li>
-        <li><a href="/service-areas/">Service areas</a></li>
+        <li class="mobile-menu__group">
+          <button class="mobile-menu__toggle" type="button" aria-expanded="false" aria-controls="mm-areas" data-mm-toggle>Service areas<svg class="mobile-menu__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <div class="mobile-menu__sub" id="mm-areas">
+            <ul class="mobile-menu__sublist mobile-menu__sublist--cols">
+            <li><a href="/service-areas/seattle/">Seattle</a></li>
+            <li><a href="/service-areas/bellevue/">Bellevue</a></li>
+            <li><a href="/service-areas/issaquah/">Issaquah</a></li>
+            <li><a href="/service-areas/kirkland/">Kirkland</a></li>
+            <li><a href="/service-areas/sammamish/">Sammamish</a></li>
+            <li><a href="/service-areas/redmond/">Redmond</a></li>
+            <li><a href="/service-areas/mercer-island/">Mercer Island</a></li>
+            <li><a href="/service-areas/shoreline/">Shoreline</a></li>
+            <li><a href="/service-areas/">All areas</a></li>
+            </ul>
+          </div>
+        </li>
         <li><a href="/seattle-house-cleaning-prices/">Prices</a></li>
         <li><a href="/our-work/">Our work</a></li>
         <li><a href="/about/">About</a></li>

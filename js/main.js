@@ -63,9 +63,21 @@ function initMobileMenu() {
     dialog.classList.remove('is-open');
     burger && burger.classList.remove('is-cross');
     opener.setAttribute('aria-expanded', 'false');
-    const done = () => { dialog.close(); document.documentElement.style.overflow = ''; opener.focus({ preventScroll: true }); };
+    const done = () => {
+      dialog.querySelectorAll('.mobile-menu__group.is-expanded').forEach((g) => { g.classList.remove('is-expanded'); g.querySelector('[data-mm-toggle]').setAttribute('aria-expanded', 'false'); });
+      dialog.close(); document.documentElement.style.overflow = ''; opener.focus({ preventScroll: true }); };
     if (reduce.matches) done(); else timer = setTimeout(done, 560);
   };
+
+  dialog.querySelectorAll('[data-mm-toggle]').forEach((btn) => btn.addEventListener('click', () => {
+    const group = btn.closest('.mobile-menu__group');
+    const on = !group.classList.contains('is-expanded');
+    dialog.querySelectorAll('.mobile-menu__group.is-expanded').forEach((g) => {
+      if (g !== group) { g.classList.remove('is-expanded'); g.querySelector('[data-mm-toggle]').setAttribute('aria-expanded', 'false'); }
+    });
+    group.classList.toggle('is-expanded', on);
+    btn.setAttribute('aria-expanded', String(on));
+  }));
 
   opener.addEventListener('click', open);
   dialog.querySelector('[data-menu-close]').addEventListener('click', close);

@@ -653,6 +653,26 @@ address {
   transform: rotate(-45deg);
 }
 
+.mobile-menu__toggle, .mobile-menu__list > li > a {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  color: #173A6A;
+  text-decoration: none;
+  font-family: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 7vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  transform: translateY(105%);
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), color 0.2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mobile-menu__toggle:hover, .mobile-menu__list > li > a:hover {
+    color: #3B70B5;
+  }
+}
+
 .mobile-menu {
   width: 100%;
   max-width: 100%;
@@ -725,49 +745,90 @@ address {
     background: #F3F7FC;
   }
 }
-.mobile-menu__list li {
+.mobile-menu__list > li {
   border-bottom: 1px solid #D9E2EE;
   overflow: hidden;
 }
-.mobile-menu__list a {
+.mobile-menu__toggle {
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.mobile-menu__chev {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: #3B70B5;
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.mobile-menu__toggle[aria-expanded=true] .mobile-menu__chev {
+  transform: rotate(180deg);
+}
+.mobile-menu__sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.5s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.5s;
+}
+.mobile-menu__group.is-expanded .mobile-menu__sub {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.5s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s;
+}
+.mobile-menu__sublist {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  padding-bottom: 0;
+  transition: padding-bottom 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.mobile-menu__sublist a {
   display: flex;
   align-items: center;
-  min-height: 64px;
-  color: #173A6A;
+  min-height: 44px;
+  padding-left: 2px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #4A5568;
   text-decoration: none;
-  font-family: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
-  font-weight: 700;
-  font-size: clamp(28px, 7vw, 40px);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  transform: translateY(105%);
-  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), color 0.2s;
+  transition: color 0.2s;
 }
 @media (hover: hover) and (pointer: fine) {
-  .mobile-menu__list a:hover {
+  .mobile-menu__sublist a:hover {
     color: #3B70B5;
   }
 }
-.mobile-menu.is-open .mobile-menu__list a {
+.mobile-menu__sublist--cols {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+}
+.mobile-menu__group.is-expanded .mobile-menu__sublist {
+  padding-bottom: 14px;
+}
+.mobile-menu.is-open .mobile-menu__list > li > a, .mobile-menu.is-open .mobile-menu__toggle {
   transform: none;
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s;
 }
-.mobile-menu.is-open .mobile-menu__list li:nth-child(1) a {
+.mobile-menu.is-open .mobile-menu__list > li:nth-child(1) > a, .mobile-menu.is-open .mobile-menu__list > li:nth-child(1) > button {
   transition-delay: 165ms, 0ms;
 }
-.mobile-menu.is-open .mobile-menu__list li:nth-child(2) a {
+.mobile-menu.is-open .mobile-menu__list > li:nth-child(2) > a, .mobile-menu.is-open .mobile-menu__list > li:nth-child(2) > button {
   transition-delay: 210ms, 0ms;
 }
-.mobile-menu.is-open .mobile-menu__list li:nth-child(3) a {
+.mobile-menu.is-open .mobile-menu__list > li:nth-child(3) > a, .mobile-menu.is-open .mobile-menu__list > li:nth-child(3) > button {
   transition-delay: 255ms, 0ms;
 }
-.mobile-menu.is-open .mobile-menu__list li:nth-child(4) a {
+.mobile-menu.is-open .mobile-menu__list > li:nth-child(4) > a, .mobile-menu.is-open .mobile-menu__list > li:nth-child(4) > button {
   transition-delay: 300ms, 0ms;
 }
-.mobile-menu.is-open .mobile-menu__list li:nth-child(5) a {
+.mobile-menu.is-open .mobile-menu__list > li:nth-child(5) > a, .mobile-menu.is-open .mobile-menu__list > li:nth-child(5) > button {
   transition-delay: 345ms, 0ms;
 }
-.mobile-menu.is-open .mobile-menu__list li:nth-child(6) a {
+.mobile-menu.is-open .mobile-menu__list > li:nth-child(6) > a, .mobile-menu.is-open .mobile-menu__list > li:nth-child(6) > button {
   transition-delay: 390ms, 0ms;
 }
 .mobile-menu__ctas {
@@ -789,7 +850,7 @@ address {
   transition: opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.45s;
 }
 @media (prefers-reduced-motion: reduce) {
-  .mobile-menu__panel, .mobile-menu__list a, .mobile-menu__ctas, .mobile-menu .burger__line {
+  .mobile-menu__panel, .mobile-menu__list a, .mobile-menu__toggle, .mobile-menu__chev, .mobile-menu__sub, .mobile-menu__sublist, .mobile-menu__ctas, .mobile-menu .burger__line {
     transition: none !important;
   }
 }
