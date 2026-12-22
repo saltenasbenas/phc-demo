@@ -1726,8 +1726,6 @@ address {
   align-items: center;
   gap: 12px 28px;
   margin-top: 32px;
-  padding: 20px 0;
-  border-block: 1px solid #D9E2EE;
 }
 .review-sites__label {
   font-size: 15px;
