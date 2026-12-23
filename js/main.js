@@ -87,13 +87,15 @@ function initMobileMenu() {
   window.matchMedia('(min-width: 1200px)').addEventListener('change', (e) => { if (e.matches && dialog.open) close(); });
 }
 
-// Logo: sparkles twinkle and bubbles float once after load (CSS handles reduced motion).
+// Logo: CSS plays the intro on load; once the last star lands, hover may replay a twinkle.
 function initLogo() {
   const logo = document.querySelector('.site-header__logo');
   if (!logo || !logo.querySelector('.logo')) return;
-  const last = logo.querySelector('.logo__bubble--3');
-  setTimeout(() => logo.classList.add('is-play'), 350);
-  last && last.addEventListener('animationend', () => logo.classList.remove('is-play'));
+  const ready = () => logo.classList.add('is-ready');
+  const last = logo.querySelector('.logo__spark--3');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !last) { ready(); return; }
+  last.addEventListener('animationend', ready, { once: true });
+  setTimeout(ready, 2600); // fallback if the animation never runs
 }
 
 // Services mega menu: the hovered or focused service swaps the photo on the right.

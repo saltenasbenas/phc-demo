@@ -1056,46 +1056,85 @@ address {
   transform-box: fill-box;
   transform-origin: center;
 }
-.logo__spark--2 {
-  animation-delay: 0.12s;
-}
-.logo__spark--3 {
-  animation-delay: 0.24s;
-}
 .logo__bubble--1 {
-  animation-delay: 0.05s;
+  --in: .35s;
+  --d: .05s;
 }
 .logo__bubble--2 {
-  animation-delay: 0.2s;
+  --in: .5s;
+  --d: .2s;
 }
 .logo__bubble--3 {
-  animation-delay: 0.35s;
+  --in: .65s;
+  --d: .35s;
+}
+.logo__spark--1 {
+  --in: .75s;
+  --d: 0s;
+  --fx: 150px;
+  --fy: -150px;
+}
+.logo__spark--2 {
+  --in: .9s;
+  --d: .12s;
+  --fx: 120px;
+  --fy: -190px;
+}
+.logo__spark--3 {
+  --in: 1.05s;
+  --d: .24s;
+  --fx: 170px;
+  --fy: -110px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .site-header__logo.is-play .logo__spark {
-    animation-name: logo-twinkle;
-    animation-duration: 0.7s;
-    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  .site-header__logo:not(.is-ready) .logo__bubble {
+    animation: logo-bubble-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--in) both;
   }
-  .site-header__logo.is-play .logo__bubble {
-    animation-name: logo-bubble;
-    animation-duration: 1.1s;
-    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  .site-header__logo:not(.is-ready) .logo__spark {
+    animation: logo-spark-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--in) both;
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .site-header__logo:hover .logo__spark,
-  .site-header__logo:focus-visible .logo__spark {
-    animation-name: logo-twinkle;
-    animation-duration: 0.7s;
-    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  .site-header__logo.is-ready:hover .logo__spark,
+  .site-header__logo.is-ready:focus-visible .logo__spark {
+    animation: logo-twinkle 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) var(--d);
   }
-  .site-header__logo:hover .logo__bubble,
-  .site-header__logo:focus-visible .logo__bubble {
-    animation-name: logo-bubble;
-    animation-duration: 1.1s;
-    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  .site-header__logo.is-ready:hover .logo__bubble,
+  .site-header__logo.is-ready:focus-visible .logo__bubble {
+    animation: logo-bubble 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) var(--d);
+  }
+}
+@keyframes logo-bubble-in {
+  0% {
+    opacity: 0;
+    transform: translateY(110px) scale(0.3);
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(-10px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes logo-spark-in {
+  0% {
+    opacity: 0;
+    transform: translate(var(--fx), var(--fy)) rotate(-220deg) scale(0.2);
+  }
+  35% {
+    opacity: 1;
+  }
+  75% {
+    transform: translate(0, 0) rotate(15deg) scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0) scale(1);
   }
 }
 @keyframes logo-twinkle {
