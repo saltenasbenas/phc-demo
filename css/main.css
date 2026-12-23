@@ -437,13 +437,13 @@ address {
   flex: none;
   display: block;
 }
-.site-header__logo img {
+.site-header__logo img, .site-header__logo .logo {
   width: 132px;
   height: auto;
   transition: width 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 @media (min-width: 768px) {
-  .site-header__logo img {
+  .site-header__logo img, .site-header__logo .logo {
     width: 160px;
   }
 }
@@ -872,6 +872,73 @@ address {
   }
 }
 
+.logo {
+  display: block;
+  fill: #3B70B5;
+  overflow: visible;
+}
+.logo__spark, .logo__bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.logo__spark--2 {
+  animation-delay: 0.12s;
+}
+.logo__spark--3 {
+  animation-delay: 0.24s;
+}
+.logo__bubble--1 {
+  animation-delay: 0.05s;
+}
+.logo__bubble--2 {
+  animation-delay: 0.2s;
+}
+.logo__bubble--3 {
+  animation-delay: 0.35s;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-header__logo:hover .logo__spark,
+  .site-header__logo:focus-visible .logo__spark {
+    animation-name: logo-twinkle;
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .site-header__logo:hover .logo__bubble,
+  .site-header__logo:focus-visible .logo__bubble {
+    animation-name: logo-bubble;
+    animation-duration: 1.1s;
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+@keyframes logo-twinkle {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  35% {
+    transform: scale(0.55) rotate(45deg);
+  }
+  70% {
+    transform: scale(1.18) rotate(90deg);
+  }
+  100% {
+    transform: scale(1) rotate(90deg);
+  }
+}
+@keyframes logo-bubble {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  45% {
+    transform: translate(2px, -14px) scale(1.06);
+  }
+  75% {
+    transform: translate(-1px, -6px) scale(0.98);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
 .hero {
   position: relative;
   overflow: hidden;
