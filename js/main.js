@@ -176,6 +176,17 @@ function initRuleWidths() {
   window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(measure, 120); });
 }
 
+// Visit note: split the handwritten quote into letters so CSS can type it out after the checks tick.
+// Screen readers read the full quote from a hidden copy.
+function initVisitNote() {
+  const quote = document.querySelector('[data-note] .visit-note__quote');
+  if (!quote || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const text = quote.textContent;
+  const letters = [...text].map((ch, i) => `<span class="ch" style="--c:${i}">${ch === ' ' ? ' ' : ch}</span>`).join('');
+  quote.innerHTML = `<span class="visually-hidden">${text}</span><span aria-hidden="true">${letters}</span>`;
+  quote.closest('[data-note]').style.setProperty('--chars', text.length);
+}
+
   // ---- price-check.js ----
 // Price check: average prices from the live price table (Seattle bookings).
 // Rows: home size. Columns: every two weeks, monthly, deep clean, move in or out.
@@ -193,38 +204,35 @@ function initPriceCheck() {
   const kind = form.elements.kind;
   const out = form.querySelector('[data-price]');
   const label = form.querySelector('[data-price-label]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let current = PRICES[0][0];
-  let raf;
+  let current = String(PRICES[0][0]);
 
-  const render = (n) => { out.textContent = `$${Math.round(n)}`; };
+  // Odometer: one strip of 0-9 per digit; each strip slides to its digit (CSS transition, staggered).
+  // Screen readers get the plain price from a visually hidden span.
+  const strip = '<span class="odo__strip">' + [...'0123456789'].map((d) => `<span>${d}</span>`).join('') + '</span>';
+  const build = (digits) => {
+    out.innerHTML = `<span class="visually-hidden">$${digits}</span><span class="odo" aria-hidden="true"><span class="odo__cur">$</span>`
+      + [...digits].map((_, i) => `<span class="odo__cell" style="--i:${i}">${strip}</span>`).join('') + '</span>';
+  };
+  const set = (digits) => {
+    out.querySelector('.visually-hidden').textContent = `$${digits}`;
+    out.querySelectorAll('.odo__strip').forEach((el, i) => el.style.setProperty('--n', digits[i]));
+  };
 
   const update = () => {
-    const target = PRICES[Number(size.value)][Number(kind.value)];
+    const target = String(PRICES[Number(size.value)][Number(kind.value)]);
     label.textContent = Number(kind.value) >= 2 ? 'Average for this clean' : 'Average per visit';
-    cancelAnimationFrame(raf);
-    if (reduce.matches) { current = target; render(target); return; }
-
-    const from = current;
-    const start = performance.now();
-    const dur = 550;
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - t, 3);
-      current = from + (target - from) * eased;
-      render(current);
-      if (t < 1) raf = requestAnimationFrame(step);
-      else current = target;
-    };
-    raf = requestAnimationFrame(step);
+    if (target.length !== current.length) { build(target); }
+    set(target);
+    current = target;
     out.classList.remove('is-bump');
-    void out.offsetWidth; // restart the bump animation
+    void out.offsetWidth; // restart the colour flash
     out.classList.add('is-bump');
   };
 
   size.addEventListener('change', update);
   kind.addEventListener('change', update);
-  render(current);
+  build(current);
+  set(current);
 }
 
   // ---- slider.js ----
@@ -304,7 +312,7 @@ function initCompare() {
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
-      const keys = [50, 34, 64, 50];
+      const keys = [50, 30, 70, 50];
       let k = 0;
       const tick = () => {
         if (frame.classList.contains('is-dragging') || document.activeElement === range) return;
@@ -373,6 +381,7 @@ ready(() => {
   initMegaMenu();
   initMobileMenu();
   initRuleWidths();
+  initVisitNote();
   initReveal();
   initPriceCheck();
   initSliders();
