@@ -898,6 +898,19 @@ address {
   position: static;
 }
 
+.site-nav__item--mega > .site-nav__link {
+  position: relative;
+}
+
+.site-nav__item--mega:hover > .site-nav__link::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: -40px;
+  right: -40px;
+  height: 40px;
+}
+
 .site-nav__menu--mega {
   left: 32px;
   right: 32px;
