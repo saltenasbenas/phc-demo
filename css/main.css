@@ -3350,6 +3350,26 @@ address {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .team__badge.is-in svg,
+  .gift-card__ribbon.is-in svg {
+    animation: badge-spin 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
+  }
+}
+@keyframes badge-spin {
+  0% {
+    transform: rotate(0) scale(1);
+  }
+  40% {
+    transform: rotate(200deg) scale(0.6);
+  }
+  75% {
+    transform: rotate(340deg) scale(1.15);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
   .js [data-hero-step] {
     opacity: 0;
     transform: translateY(26px);

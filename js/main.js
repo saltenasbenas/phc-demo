@@ -130,7 +130,7 @@ function initHero() {
 }
 
 function initReveal() {
-  const targets = document.querySelectorAll('[data-reveal], [data-note], .section-title, .giving__kicker');
+  const targets = document.querySelectorAll('[data-reveal], [data-note], .section-title, .giving__kicker, .team__badge, .gift-card__ribbon');
   if (!('IntersectionObserver' in window)) {
     targets.forEach((el) => el.classList.add('is-in'));
     return;
