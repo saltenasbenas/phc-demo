@@ -8,10 +8,25 @@ function initHeader() {
   const header = document.querySelector('[data-header]');
   if (!header) return;
   let ticking = false;
+  let lastY = window.scrollY;
+  // Headroom: hide the header while scrolling down, bring it back on any scroll up.
+  // It stays put while a menu is open, the pointer is on it, or focus is inside it.
   const update = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
+    const y = Math.max(window.scrollY, 0);
+    const delta = y - lastY;
+    header.classList.toggle('is-scrolled', y > 8);
+    const busy = header.matches(':hover, :focus-within') || header.querySelector('.is-open');
+    if (y < header.offsetHeight * 2 || busy) {
+      header.classList.remove('is-hidden');
+    } else if (delta > 6) {
+      header.classList.add('is-hidden');
+    } else if (delta < -6) {
+      header.classList.remove('is-hidden');
+    }
+    if (Math.abs(delta) > 6) lastY = y;
     ticking = false;
   };
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   window.addEventListener('scroll', () => {
     if (!ticking) { requestAnimationFrame(update); ticking = true; }
   }, { passive: true });

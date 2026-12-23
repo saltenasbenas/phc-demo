@@ -411,10 +411,18 @@ address {
   z-index: 50;
   background: #FFFFFF;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: border-color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .site-header.is-scrolled {
   border-bottom-color: #D9E2EE;
+}
+.site-header.is-hidden {
+  transform: translateY(-101%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: border-color 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
 }
 .site-header__inner {
   display: flex;
