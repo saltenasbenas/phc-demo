@@ -147,16 +147,25 @@ function initReveal() {
   });
   groups.forEach((list) => list.forEach((el, i) => el.style.setProperty('--d', `${Math.min(i, 5) * 90}ms`)));
 
+  // Clip-path hidden elements report no intersection of their own, so they are watched through their
+  // parent: when the parent enters, every revealable child in it gets .is-in (the --d stagger still applies).
+  const watched = new Map(); // observed element -> elements to reveal
+  const add = (key, el) => { if (!watched.has(key)) watched.set(key, []); watched.get(key).push(el); };
+  targets.forEach((el) => {
+    const clipped = el.matches('[data-note], [data-reveal]:not(.giving__media):not(.office__map)');
+    add(clipped ? el.parentElement : el, el);
+  });
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('is-in');
+        watched.get(entry.target).forEach((el) => el.classList.add('is-in'));
         io.unobserve(entry.target);
       }
     });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
 
-  targets.forEach((el) => io.observe(el));
+  watched.forEach((_, key) => io.observe(key));
 }
 
 // The yellow rule under a heading matches the widest line of text, not the box (wrapped headings keep a wide box).
