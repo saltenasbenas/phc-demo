@@ -419,9 +419,15 @@ address {
 .site-header__inner {
   display: flex;
   align-items: center;
-  gap: 24px;
-  min-height: 72px;
+  gap: 12px;
+  min-height: 64px;
   transition: min-height 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (min-width: 768px) {
+  .site-header__inner {
+    gap: 24px;
+    min-height: 72px;
+  }
 }
 @media (min-width: 1200px) {
   .site-header__inner {
@@ -438,7 +444,7 @@ address {
   display: block;
 }
 .site-header__logo img, .site-header__logo .logo {
-  width: 132px;
+  width: 112px;
   height: auto;
   transition: width 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -496,13 +502,16 @@ address {
   }
 }
 .site-header__quote {
-  min-height: 46px;
-  padding: 0 20px;
-  font-size: 16px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+  white-space: nowrap;
 }
-@media (max-width: 575.98px) {
+@media (min-width: 576px) {
   .site-header__quote {
-    display: none;
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 16px;
   }
 }
 .site-header__burger {
@@ -1076,6 +1085,20 @@ address {
   }
 }
 
+@media (max-width: 374.98px) {
+  .site-header__inner {
+    gap: 8px;
+  }
+  .site-header__logo img, .site-header__logo .logo {
+    width: 96px;
+  }
+  .site-header__actions {
+    gap: 2px;
+  }
+  .site-header__quote {
+    padding: 0 12px;
+  }
+}
 .logo {
   display: block;
   fill: #3B70B5;
