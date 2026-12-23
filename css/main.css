@@ -582,7 +582,6 @@ address {
   background: #FFFFFF;
   border: 1px solid #D9E2EE;
   border-radius: 10px;
-  box-shadow: 0 24px 48px -24px rgba(23, 58, 106, 0.35);
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, -6px);
@@ -1050,6 +1049,33 @@ address {
     transform: none;
   }
 }
+.site-header__scrim {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: 100vh;
+  background: rgba(20, 33, 58, 0.32);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0.3s;
+}
+@supports (backdrop-filter: blur(4px)) {
+  .site-header__scrim {
+    backdrop-filter: blur(4px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .site-header:has(.site-nav__item--has-menu:hover, .site-nav__item--has-menu.is-open) .site-header__scrim {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s;
+  }
+}
+
 .logo {
   display: block;
   fill: #3B70B5;
