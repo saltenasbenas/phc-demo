@@ -347,7 +347,7 @@ address {
   width: 100%;
   min-height: 52px;
   padding: 0 46px 0 16px;
-  border: 1px solid #B8C6D9;
+  border: 1px solid #6F829C;
   border-radius: 6px;
   background: #FFFFFF;
   color: #14213A;
@@ -1464,7 +1464,7 @@ address {
 .statement__facts dd {
   margin-top: 6px;
   font-size: 15px;
-  color: rgba(255, 255, 255, 0.85);
+  color: #FFFFFF;
 }
 
 .price-check {
@@ -2699,12 +2699,12 @@ address {
 .giving__facts dd {
   margin-top: 6px;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.85);
+  color: #FFFFFF;
 }
 .giving__small {
   max-width: 52ch;
   font-size: 15px;
-  color: rgba(255, 255, 255, 0.88);
+  color: #FFFFFF;
 }
 .giving__media {
   position: relative;
