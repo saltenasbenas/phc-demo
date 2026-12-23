@@ -87,6 +87,31 @@ function initMobileMenu() {
   window.matchMedia('(min-width: 1200px)').addEventListener('change', (e) => { if (e.matches && dialog.open) close(); });
 }
 
+// Logo: sparkles twinkle and bubbles float once after load (CSS handles reduced motion).
+function initLogo() {
+  const logo = document.querySelector('.site-header__logo');
+  if (!logo || !logo.querySelector('.logo')) return;
+  const last = logo.querySelector('.logo__bubble--3');
+  setTimeout(() => logo.classList.add('is-play'), 350);
+  last && last.addEventListener('animationend', () => logo.classList.remove('is-play'));
+}
+
+// Services mega menu: the hovered or focused service swaps the photo on the right.
+function initMegaMenu() {
+  const root = document.querySelector('[data-mega-root]');
+  if (!root) return;
+  const links = [...root.querySelectorAll('[data-mega]')];
+  const figs = [...root.querySelectorAll('[data-mega-fig]')];
+  const show = (i) => {
+    links.forEach((l, n) => l.classList.toggle('is-active', n === i));
+    figs.forEach((f, n) => f.classList.toggle('is-active', n === i));
+  };
+  links.forEach((link, i) => {
+    link.addEventListener('pointerenter', () => show(i));
+    link.addEventListener('focus', () => show(i));
+  });
+}
+
   // ---- reveal.js ----
 // Hero load sequence and scroll reveals.
 
@@ -342,6 +367,8 @@ ready(() => {
   initHero();
   initHeader();
   initDropdowns();
+  initLogo();
+  initMegaMenu();
   initMobileMenu();
   initRuleWidths();
   initReveal();
